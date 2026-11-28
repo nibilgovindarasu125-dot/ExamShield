@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="12" fill="#f4f8fd"/>
+  <rect x="1" y="1" width="198" height="198" rx="11" fill="none" stroke="#cfdcee" stroke-width="2"/>
+  <path d="M75 60h50v12H75zm0 22h50v12H75zm0 22h50v12H75z" fill="#9db8e6"/>
+  <text x="100" y="143" text-anchor="middle" fill="#0b2a5b" font-family="system-ui,sans-serif" font-size="12" font-weight="700">QR unavailable</text>
+  <text x="100" y="162" text-anchor="middle" fill="#5b6b85" font-family="system-ui,sans-serif" font-size="10">Use the exam code</text>
+</svg>

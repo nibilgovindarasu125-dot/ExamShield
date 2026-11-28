@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b2a5b">
+  <title>ExamShield – Prototype</title>
+  <link rel="stylesheet" href="./public/static/app.css">
+  <style>
+    .portal-link{display:block;text-align:center;text-decoration:none;margin:12px 0}
+    .portal-link.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+    .prototype-note{padding:12px;border-radius:8px;background:#e8f1fb;color:#14213d;font-size:.92rem}
+  </style>
+</head>
+<body class="auth">
+  <main class="card auth-card">
+    <h1>ExamShield</h1>
+    <p class="muted">Interactive prototype · static demo</p>
+    <p>Choose a portal to preview the original ExamShield interface.</p>
+    <a class="btn portal-link" href="./teacher.html">Open teacher portal</a>
+    <a class="btn alt portal-link" href="./student.html">Open student portal</a>
+    <p class="prototype-note">This GitHub Pages prototype uses sample data in this browser. Sign-in, database access, and live exam monitoring are not connected.</p>
+    <p class="muted"><b>Try a student exam code:</b> ENG101, DEMO01, or OFF001</p>
+    <p class="muted">Use the same sample data as the Flask app: the teacher dashboard includes monitoring and released results demos.</p>
+  </main>
+</body>
+</html>

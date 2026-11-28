@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b2a5b">
+  <title>ExamShield – Student</title>
+  <link rel="stylesheet" href="./public/static/app.css">
+</head>
+<body class="stu">
+  <header><b>ExamShield</b><span id="net" class="pill"></span></header>
+  <main id="main"></main>
+  <nav class="bottom">
+    <a href="#" data-v="home">Join</a>
+    <a href="#" data-v="results">Results</a>
+    <a href="./index.html">Back</a>
+  </nav>
+  <div id="toast" role="status"></div>
+  <script>const PRE=new URLSearchParams(location.search).get('code')||'',SEMAIL='student@demo.com';</script>
+  <script src="./mock-api.js"></script>
+  <script src="./public/static/student.js"></script>
+</body>
+</html>
