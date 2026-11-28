@@ -21,10 +21,13 @@ async function home(code){const off=(await kv('get','index'))||[];
  ${off.length?`<h3>Downloaded for offline</h3>`+off.map(c=>`<div class="card row"><b>${h(c.title)}</b><button class="sm" data-o="${c.code}">Open</button></div>`).join(''):''}`;
  $('#jf').onsubmit=async e=>{e.preventDefault();try{info(await api('/api/join','POST',{code:$('#code').value}))}catch(x){toast(x.error||'Could not join. Check the code and your connection.')}};
  M.querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>offlineIntro(await kv('get','pkg:'+b.dataset.o)));
+ if(code)$('#jf').requestSubmit();
  $('#scan').onclick=async()=>{if(!('BarcodeDetector' in window)){$('#sm').textContent='Scanning isn’t supported in this browser. Use your phone’s camera app to scan the QR code, or type the code.';return}
   const v=$('#v');v.hidden=false;try{v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})}catch{$('#sm').textContent='Camera access is unavailable. Allow camera permission or type the exam code.';return}
   v.play();const bd=new BarcodeDetector({formats:['qr_code']});
-  const t=setInterval(async()=>{const r=await bd.detect(v).catch(()=>[]);if(r[0]){clearInterval(t);v.srcObject.getTracks().forEach(x=>x.stop());$('#code').value=r[0].rawValue.split('/').pop();$('#jf').requestSubmit()}},400)}}
+  const t=setInterval(async()=>{const r=await bd.detect(v).catch(()=>[]);if(r[0]){clearInterval(t);v.srcObject.getTracks().forEach(x=>x.stop());
+   const raw=r[0].rawValue;let scannedCode=raw;try{const scannedUrl=new URL(raw,location.href);scannedCode=scannedUrl.searchParams.get('code')||scannedUrl.pathname.split('/').filter(Boolean).pop()||raw}catch{}
+   $('#code').value=scannedCode;$('#jf').requestSubmit()}},400)}}
 
 function info(x){M.innerHTML=`<div class="card"><h1>${h(x.title)}</h1><p>${x.count} questions · ${x.total} marks · ${x.duration} minutes · <span class="pill">${x.mode}</span></p><p>${h(x.instructions)}</p>
  <p class="muted"><b>About monitoring:</b> a website can only notice when this page loses focus or the tab changes. It cannot see other apps, and iPhones/mobile browsers report this less reliably. Interruptions are recorded for your teacher to review; they are not treated as proof of cheating. Stronger restrictions need a managed-device kiosk app set up by your institution.</p>

@@ -1,4 +1,4 @@
-const CACHE = 'examshield-pages-v4';
+const CACHE = 'examshield-pages-v5';
 const SHELL = [
   new URL('./', self.location).href,
   new URL('./index.html', self.location).href,
