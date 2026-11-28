@@ -1,6 +1,6 @@
 # ExamShield
 
-Flask + SQLite examination platform with teacher/student accounts, online exams, QR join codes, monitoring, results, and offline exam packages.
+Flask examination platform backed by PostgreSQL (Supabase) with teacher/student accounts, online exams, QR join codes, monitoring, results, and offline exam packages.
 
 ## Run locally (Windows PowerShell)
 
@@ -11,7 +11,15 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://localhost:5000>. The SQLite database is created as `examshield.db` on first run; set `DB_PATH` to use another location.
+Set `DATABASE_URL` to a PostgreSQL connection string and `SECRET_KEY` to a long random value before starting the application. The schema and demo data are initialized at local startup and lazily on the first dynamic Vercel request.
+
+```powershell
+$env:DATABASE_URL = "postgresql://..."
+$env:SECRET_KEY = "replace-with-a-long-random-value"
+python app.py
+```
+
+Open <http://localhost:5000>.
 
 Demo accounts (created with the sample database):
 
@@ -24,7 +32,7 @@ Demo accounts (created with the sample database):
 
 The English demo includes a published five-question first-year skills quiz, ten sample in-progress attempts for Monitoring, and ten submitted attempts in a separate released results exam. The attendance is clearly sample data, not ten live browser connections. Sign in as `student@demo.com` to see the released sample score; use the other demo accounts to exercise the live quiz.
 
-Set a long random `SECRET_KEY` before deployment. For mobile testing on a local network, use the computer's LAN address. Camera access, fullscreen, and service workers require HTTPS or localhost; deploy behind HTTPS for real devices and production.
+For mobile testing on a local network, use the computer's LAN address. Camera access, fullscreen, and service workers require HTTPS or localhost; deploy behind HTTPS for real devices and production.
 
 ## Main workflows
 
@@ -39,6 +47,13 @@ A website cannot block other applications. It can only observe browser signals s
 
 Offline devices cannot send live teacher warnings or receive remote restart authorization. A supervising teacher can instead provide the offline restart code configured for that exam. Offline start/end checks and timers rely on the device clock and are not tamper-proof. Browser storage is device-local and can be cleared, so students should export their completed answer file before closing the browser.
 
-## Database upgrade
+## Deploy to Vercel with Supabase
 
-SQLite is used through the `db`, `q`, and `run` helpers in `app.py`. A MySQL migration requires replacing the SQLite connection and adapting SQLite-specific statements such as `INSERT OR REPLACE`.
+1. Create a Supabase project and copy its PostgreSQL connection string from **Connect**. Use the **Transaction pooler** connection for Vercel/serverless (commonly port `6543`); use the exact URI Supabase provides and do not commit it.
+2. In Vercel project **Settings → Environment Variables**, set:
+   - `DATABASE_URL`: the Supabase transaction-pooler URI, including its password.
+   - `SECRET_KEY`: a long, random, stable value. Generate one locally with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
+   - `PGSSLMODE` is optional; the application defaults it to `require`.
+3. Apply the variables to the desired Vercel environments and redeploy. The app creates its PostgreSQL tables and demo data lazily on the first dynamic request; static assets remain in `public/`.
+
+The local `examshield.db` file is not used by the PostgreSQL deployment and is not migrated automatically. Export or migrate any local records separately before switching databases. A new, empty Supabase database is seeded with the demo teacher/student accounts and sample exams. These demo credentials are public in this repository; change or remove them before using a public deployment with real students.
