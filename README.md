@@ -34,7 +34,7 @@ The English demo includes a published five-question first-year skills quiz, ten 
 
 ## GitHub Pages prototype
 
-The `docs/` directory contains a static prototype that reuses the app's existing styles and teacher/student scripts. To publish it, open the repository's **Settings → Pages**, choose **Deploy from a branch**, select `main` and the `/docs` folder, then save. The prototype provides sample teacher and student flows without a database or real sign-in; its sample state is stored in the browser. Try `ENG101`, `DEMO01`, or `OFF001` in the student portal. QR generation, authentication, and cross-device/live exam behavior still require the Flask backend.
+The `docs/` directory contains a static prototype that reuses copies of the app's existing styles and teacher/student scripts. GitHub Pages only publishes files in `docs/`, so keep `docs/public/static/` in sync with `public/static/` when those assets change. To publish it, open the repository's **Settings → Pages**, choose **Deploy from a branch**, select `main` and the `/docs` folder, then save. The prototype provides sample teacher and student flows without a database or real sign-in; its sample state is stored in the browser. Try `ENG101`, `DEMO01`, or `OFF001` in the student portal. QR generation, authentication, and cross-device/live exam behavior still require the Flask backend.
 
 For mobile testing on a local network, use the computer's LAN address. Camera access, fullscreen, and service workers require HTTPS or localhost; deploy behind HTTPS for real devices and production.
 
