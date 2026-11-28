@@ -331,31 +331,65 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       const code = qrButton.dataset.c || '';
+      const studentUrl = new URL(`./student.html?code=${encodeURIComponent(code)}`, location.href).href;
       const box = document.querySelector('#codebox');
       const card = document.createElement('div');
       card.className = 'card row';
-      const image = document.createElement('img');
-      image.className = 'qr';
-      image.src = './qr-unavailable.svg';
-      image.alt = 'QR generation is unavailable in the static prototype. Use the exam code.';
+      const qrHolder = document.createElement('div');
+      qrHolder.className = 'qr';
+      qrHolder.setAttribute('aria-label', `QR code for exam ${code}`);
       const details = document.createElement('div');
       const codeLabel = document.createElement('div');
       codeLabel.className = 'code';
       codeLabel.textContent = code;
       const note = document.createElement('p');
       note.className = 'muted';
-      note.textContent = 'Use the code or open the student demo.';
+      note.textContent = 'Students scan the QR code or type this code.';
       const link = document.createElement('a');
       link.className = 'btn';
       link.textContent = 'Open student demo';
-      link.href = new URL(`./student.html?code=${encodeURIComponent(code)}`, location.href).href;
+      link.href = studentUrl;
+      const download = document.createElement('a');
+      download.className = 'btn';
+      download.textContent = 'Download QR';
+      download.href = '#';
       const share = document.createElement('button');
       share.className = 'alt';
       share.id = 'sh';
       share.textContent = 'Share';
-      details.append(codeLabel, note, link, document.createTextNode(' '), share);
-      card.append(image, details);
+      details.append(codeLabel, note, link, document.createTextNode(' '), download, document.createTextNode(' '), share);
+      card.append(qrHolder, details);
       box.replaceChildren(card);
+
+      if (window.QRCode) {
+        new QRCode(qrHolder, {
+          text: studentUrl,
+          width: 200,
+          height: 200,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        const canvas = qrHolder.querySelector('canvas');
+        if (canvas) {
+          download.href = canvas.toDataURL('image/png');
+          download.download = `examshield-${code}.png`;
+        } else {
+          const image = qrHolder.querySelector('img');
+          if (image) {
+            download.href = image.src;
+            download.download = `examshield-${code}.png`;
+          }
+        }
+      } else {
+        qrHolder.textContent = 'QR library unavailable';
+        qrHolder.style.display = 'grid';
+        qrHolder.style.placeItems = 'center';
+        qrHolder.style.background = '#eef3f8';
+        qrHolder.style.fontSize = '0.9rem';
+      }
+
+      share.onclick = () => navigator.share
+        ? navigator.share({ title: 'ExamShield exam', text: `Exam code ${code}`, url: studentUrl })
+        : navigator.clipboard.writeText(studentUrl).then(() => toast('Link copied'));
       return;
     }
     const share = target?.closest('#sh');

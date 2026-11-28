@@ -1,10 +1,12 @@
-const CACHE = 'examshield-pages-v3';
+const CACHE = 'examshield-pages-v4';
 const SHELL = [
   new URL('./', self.location).href,
   new URL('./index.html', self.location).href,
   new URL('./student.html', self.location).href,
+  new URL('./teacher.html', self.location).href,
   new URL('./mock-api.js', self.location).href,
   new URL('./public/static/app.css', self.location).href,
+  new URL('./public/static/qrcode.min.js', self.location).href,
   new URL('./public/static/student.js', self.location).href
 ];
 
